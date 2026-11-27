@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="theme_portfolio_1.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.0.0/dist/flowbite.min.js"></script>
+    <style>
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: var(--font-sans);
+        }
+        .tab-active {
+            border-color: var(--primary) !important;
+            color: var(--primary) !important;
+        }
+        .tab-inactive {
+            border-color: transparent;
+        }
+        .drop-zone {
+            border: 2px dashed var(--border);
+            transition: all 200ms ease-out;
+        }
+        .drop-zone.active {
+            background-color: var(--accent);
+            border-color: var(--primary);
+        }
+        .gallery-card {
+            transition: all 200ms ease-out;
+        }
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px oklch(from var(--primary) calc(l - 0.2) 0.1 260);
+        }
+        .overlay-controls {
+            opacity: 0;
+            transition: opacity 200ms ease-out;
+        }
+        .gallery-card:hover .overlay-controls {
+            opacity: 1;
+        }
+        .star-icon {
+            transition: all 300ms ease-in-out;
+        }
+        .star-icon.active {
+            color: #FFD700; /* Gold */
+            transform: scale(1.2);
+        }
+        @keyframes card-add {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .card-add-animation {
+            animation: card-add 300ms ease-out;
+        }
+    </style>
+</head>
+<body class="p-8">
+
+    <div class="container mx-auto">
+        <!-- Header -->
+        <div class="flex justify-between items-center mb-8">
+            <h1 class="text-4xl font-bold tracking-tight">Portfolio Management</h1>
+            <button class="bg-primary text-primary-foreground font-bold py-2 px-6 rounded-lg hover:bg-primary/90 transition-transform active:scale-95">Save Changes</button>
+        </div>
+
+        <!-- Input Area -->
+        <div class="mb-8">
+            <div class="border-b border-gray-700">
+                <ul class="flex flex-wrap -mb-px text-sm font-medium text-center" id="portfolioTabs" data-tabs-toggle="#portfolioTabContent" role="tablist">
+                    <li class="me-2" role="presentation">
+                        <button class="inline-block p-4 border-b-2 rounded-t-lg tab-active" id="upload-tab" data-tabs-target="#upload" type="button" role="tab" aria-controls="upload" aria-selected="true">Upload Images</button>
+                    </li>
+                    <li class="me-2" role="presentation">
+                        <button class="inline-block p-4 border-b-2 rounded-t-lg tab-inactive hover:text-gray-300 hover:border-gray-500" id="embed-tab" data-tabs-target="#embed" type="button" role="tab" aria-controls="embed" aria-selected="false">Embed Social Media</button>
+                    </li>
+                </ul>
+            </div>
+            <div id="portfolioTabContent">
+                <!-- Upload Images Tab -->
+                <div class="p-4 rounded-lg bg-card" id="upload" role="tabpanel" aria-labelledby="upload-tab">
+                    <div id="drop-zone" class="drop-zone flex flex-col items-center justify-center w-full h-64 rounded-lg cursor-pointer bg-card hover:bg-muted">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                            <i data-lucide="upload-cloud" class="w-10 h-10 mb-4 text-gray-400"></i>
+                            <p class="mb-2 text-sm text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+                            <p class="text-xs text-gray-500">PNG, JPG, or GIF (MAX. 800x400px)</p>
+                        </div>
+                        <input id="file-upload" type="file" class="hidden" multiple />
+                    </div>
+                </div>
+                <!-- Embed Social Media Tab -->
+                <div class="hidden p-4 rounded-lg bg-card" id="embed" role="tabpanel" aria-labelledby="embed-tab">
+                    <div class="flex items-center space-x-4">
+                        <input type="url" placeholder="Paste your TikTok or Instagram URL here..." class="flex-grow bg-input border border-border text-foreground text-sm rounded-lg focus:ring-primary focus:border-primary block w-full p-2.5">
+                        <button class="bg-secondary text-secondary-foreground font-bold py-2.5 px-5 rounded-lg hover:bg-secondary/80 active:scale-95">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery -->
+        <div>
+            <h2 class="text-2xl font-bold mb-4">Your Gallery</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="gallery-grid">
+                <!-- Sample Image Card -->
+                <div class="gallery-card relative group card-add-animation">
+                    <img src="https://placehold.co/600x400/1a1a1a/ffffff?text=My+Work+1" class="rounded-lg object-cover w-full h-48" alt="Portfolio item">
+                    <div class="overlay-controls absolute top-2 right-2 flex items-center space-x-2">
+                        <button class="p-1.5 bg-black/50 rounded-full text-white hover:bg-black/75 star-icon active">
+                            <i data-lucide="star" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-1.5 bg-black/50 rounded-full text-white hover:bg-black/75">
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <input type="text" placeholder="Add a caption..." class="mt-2 w-full bg-transparent border-0 border-b-2 border-border focus:ring-0 focus:border-primary transition px-1 py-0.5" value="Haircut & Style">
+                </div>
+
+                <!-- Sample TikTok Embed Card -->
+                <div class="gallery-card relative group card-add-animation">
+                    <div class="bg-black rounded-lg w-full h-48 flex items-center justify-center">
+                         <i data-lucide="youtube" class="w-16 h-16 text-red-600"></i>
+                    </div>
+                    <div class="overlay-controls absolute top-2 right-2 flex items-center space-x-2">
+                        <button class="p-1.5 bg-black/50 rounded-full text-white hover:bg-black/75 star-icon">
+                            <i data-lucide="star" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-1.5 bg-black/50 rounded-full text-white hover:bg-black/75">
+                            <i data-lucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <input type="text" placeholder="Add a caption..." class="mt-2 w-full bg-transparent border-0 border-b-2 border-border focus:ring-0 focus:border-primary transition px-1 py-0.5" value="Amazing Transformation!">
+                </div>
+                
+                 <!-- Sample Image Card 2 -->
+                <div class="gallery-card relative group card-add-animation">
+                    <img src="https://placehold.co/600x400/1c1c1c/ffffff?text=Nails" class="rounded-lg object-cover w-full h-48" alt="Portfolio item nails">
+                    <div class="overlay-controls absolute top-2 right-2 flex items-center space-x-2">
+                        <button class="p-1.5 bg-black/50 rounded-full text-white hover:bg-black/75 star-icon">
+                            <i data-lucide="star" class="w-5 h-5"></i>
+                        </button>
+                        <button class="p-1.5 bg-black/50 rounded-full text-white hover:bg-black/75">
+                            <i datalucide="trash-2" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <input type="text" placeholder="Add a caption..." class="mt-2 w-full bg-transparent border-0 border-b-2 border-border focus:ring-0 focus:border-primary transition px-1 py-0.5">
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Drag and drop functionality
+        const dropZone = document.getElementById('drop-zone');
+        const fileUpload = document.getElementById('file-upload');
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('active');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('active');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('active');
+            fileUpload.files = e.dataTransfer.files;
+            // Add file handling logic here
+        });
+        dropZone.addEventListener('click', () => {
+            fileUpload.click();
+        });
+
+        // Star toggle functionality
+        const galleryGrid = document.getElementById('gallery-grid');
+        galleryGrid.addEventListener('click', (e) => {
+            const starButton = e.target.closest('.star-icon');
+            if (starButton) {
+                // Deactivate all other stars
+                galleryGrid.querySelectorAll('.star-icon.active').forEach(icon => {
+                    if (icon !== starButton) {
+                        icon.classList.remove('active');
+                    }
+                });
+                // Toggle the clicked star
+                starButton.classList.toggle('active');
+            }
+        });
+    </script>
+</body>
+</html>

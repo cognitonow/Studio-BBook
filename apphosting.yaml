@@ -1,0 +1,25 @@
+# This file configures the behavior of your App Hosting backend.
+# For more information, see the App Hosting documentation:
+# https://firebase.google.com/docs/app-hosting
+
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  maxInstances: 2
+  minInstances: 0
+  concurrency: 80
+
+# The `env` section is used to define environment variables for your backend.
+# These variables are based on the setup described in your README.md.
+env:
+  # The Project ID for your Firebase project
+  - variable: NEXT_PUBLIC_FIREBASE_PROJECT_ID
+    value: "beauty-book-14zko"
+
+  # The name of the secret containing the Firebase client-side configuration JSON
+  - variable: FIREBASE_WEBAPP_CONFIG_SECRET_NAME
+    secret: firebase-client-config-v1
+
+  # The name of the secret containing the Firebase Admin SDK service account key
+  - variable: FIREBASE_SERVICE_ACCOUNT_SECRET_NAME
+    secret: firebase-service

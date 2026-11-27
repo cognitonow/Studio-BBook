@@ -1,0 +1,8 @@
+{
+  "services": [{
+    "name": "vertex-ai-api",
+    "auth": {
+      "iam": true
+    }
+  }]
+}

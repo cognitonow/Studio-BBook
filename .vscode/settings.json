@@ -1,0 +1,7 @@
+{
+  "npm.packageManager": "npm",
+  "sonarlint.connectedMode.project": {
+    "connectionId": "cognitonow",
+    "projectKey": "cognitonow_studio"
+  }
+}

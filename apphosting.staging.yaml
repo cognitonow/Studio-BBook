@@ -1,0 +1,21 @@
+# Settings for a Staging Backend (on Cloud Run).
+# See https://firebase.google.com/docs/app-hosting/configure#cloud-run
+runConfig:
+  location: europe-west1
+  minInstances: 0
+
+# Environment variables and secrets for Staging.
+env:
+  - variable: NPM_CONFIG_UNSAFE_PERM
+    value: "true"
+    availability:
+      - BUILD
+
+  # This points to a *different* secret for the staging environment.
+  - variable: FIREBASE_WEBAPP_CONFIG
+    secret: STAGING_FIREBASE_WEBAPP_CONFIG
+
+# Build settings
+build:
+  # Command to build the app
+  command: "npm run build"

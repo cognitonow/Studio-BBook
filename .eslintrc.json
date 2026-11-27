@@ -1,0 +1,7 @@
+{
+  "extends": "next",
+  "rules": {
+    "require-jsdoc": "off",
+    "max-len": "off"
+  }
+}

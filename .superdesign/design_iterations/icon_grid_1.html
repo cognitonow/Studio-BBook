@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Icon Grid Background</title>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <style>
+        :root {
+            --background: oklch(0.1 0.05 240);
+            --foreground: oklch(0.95 0.05 240);
+            --section-bg: oklch(0.15 0.05 240 / 0.8);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            background-color: var(--background);
+            color: var(--foreground);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        #icon-grid-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .icon-grid-item {
+            position: absolute;
+            color: var(--foreground);
+            opacity: 0.07;
+            transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .scroll-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 20px;
+            background: var(--section-bg);
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+            border: 1px solid oklch(0.95 0.05 240 / 0.1);
+        }
+
+        .scroll-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="icon-grid-background"></div>
+
+    <div class="content-wrapper">
+        <div class="scroll-section">
+            <h1>Scroll Down to See the Effect</h1>
+        </div>
+        <div class="scroll-section trigger">
+            <h1>Section 1</h1>
+        </div>
+        <div class="scroll-section trigger">
+            <h1>Section 2</h1>
+        </div>
+        <div class="scroll-section trigger">
+            <h1>Section 3</h1>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const gridContainer = document.getElementById('icon-grid-background');
+            if (!gridContainer) return;
+
+            const icons = [
+                'comb', 'scissors', 'wind', 'waves', 'hand', 'paintbrush-2',
+                'brush', 'droplets', 'sparkles', 'gem', 'star', 'heart'
+            ];
+
+            const iconElements = [];
+            const iconCount = 50; // Total number of icons to display
+
+            const getRandom = (min, max) => Math.random() * (max - min) + min;
+
+            function shuffleIcons() {
+                iconElements.forEach(iconEl => {
+                    const newX = getRandom(0, window.innerWidth);
+                    const newY = getRandom(0, window.innerHeight);
+                    const newRot = getRandom(-180, 180);
+                    const newScale = getRandom(0.8, 1.5);
+                    iconEl.style.transform = `translate(${newX}px, ${newY}px) rotate(${newRot}deg) scale(${newScale})`;
+                });
+            }
+
+            // Create and initialize icons
+            for (let i = 0; i < iconCount; i++) {
+                const iconName = icons[i % icons.length];
+                const iconEl = document.createElement('div');
+                iconEl.classList.add('icon-grid-item');
+                
+                const size = getRandom(30, 70);
+                iconEl.style.width = `${size}px`;
+                iconEl.style.height = `${size}px`;
+                
+                const x = getRandom(0, window.innerWidth);
+                const y = getRandom(0, window.innerHeight);
+                const rot = getRandom(-180, 180);
+                const scale = getRandom(0.8, 1.5);
+
+                iconEl.style.transform = `translate(${x}px, ${y}px) rotate(${rot}deg) scale(${scale})`;
+                
+                gridContainer.appendChild(iconEl);
+                iconElements.push(iconEl);
+            }
+            
+            // Inject Lucide icons into the created divs
+            lucide.createIcons({
+                nodes: document.querySelectorAll('.icon-grid-item'),
+                attrs: {
+                    'stroke-width': 1
+                }
+            });
+
+
+            // Set up Intersection Observer to trigger shuffle
+            const options = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5 // Trigger when 50% of the section is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        shuffleIcons();
+                    }
+                });
+            }, options);
+
+            const triggerElements = document.querySelectorAll('.trigger');
+            triggerElements.forEach(el => observer.observe(el));
+            
+            // Re-shuffle on window resize to ensure it always looks good
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(shuffleIcons, 200);
+            });
+        });
+    </script>
+</body>
+</html>

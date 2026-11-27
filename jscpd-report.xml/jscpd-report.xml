@@ -1,0 +1,2590 @@
+<?xml version="1.0" encoding="UTF-8" ?><pmd-cpd>
+      <duplication lines="11">
+            <file path="src/components/messages/message-display.tsx" line="21">
+              <codefragment><![CDATA[messages.map((msg) => {
+        if (msg.senderId === 'ai') {
+          return <AiMessage key={msg.id} message={msg} activeConversation={activeConversation} />;
+        }
+
+        if (msg.senderId === user.uid) {
+          return <UserMessage key={msg.id} message={msg} />;
+        }
+
+        return <ProviderMessage key={msg.id} message={msg} activeConversation={activeConversation} />;
+      })}
+    <]]></codefragment>
+            </file>
+            <file path="src/app/(protected)/(client)/messages/page.tsx" line="113">
+              <codefragment><![CDATA[messages.map((msg) => {
+                    if (msg.senderId === 'ai') {
+                      return <AiMessage key={msg.id} message={msg} activeConversation={selectedConversation} />;
+                    }
+                    if (msg.senderId === user.uid) {
+                      return <UserMessage key={msg.id} message={msg} />;
+                    }
+                    return <ProviderMessage key={msg.id} message={msg} activeConversation={selectedConversation} />;
+                  })}
+                  <]]></codefragment>
+            </file>
+            <codefragment><![CDATA[messages.map((msg) => {
+        if (msg.senderId === 'ai') {
+          return <AiMessage key={msg.id} message={msg} activeConversation={activeConversation} />;
+        }
+
+        if (msg.senderId === user.uid) {
+          return <UserMessage key={msg.id} message={msg} />;
+        }
+
+        return <ProviderMessage key={msg.id} message={msg} activeConversation={activeConversation} />;
+      })}
+    <]]></codefragment>
+        </duplication>
+      
+      <duplication lines="26">
+            <file path="src/components/manage-booking/add-service-dialog.tsx" line="38">
+              <codefragment><![CDATA[. Click save when you are done.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4">
+          <Input
+            placeholder="Service Name"
+            value={newService.name}
+            onChange={(e) => setNewService({...newService, name: e.target.value})}
+          />
+          <Input
+            placeholder="Description"
+            value={newService.description}
+            onChange={(e) => setNewService({...newService, description: e.target.value})}
+          />
+          <Input
+            type="number"
+            placeholder="Price"
+            value={newService.price}
+            onChange={(e) => setNewService({...newService, price: Number(e.target.value)})}
+          />
+          <Input
+            type="number"
+            placeholder="Duration (minutes)"
+            value={newService.duration}
+            onChange={(e) => setNewService({...newService, duration: Number(e.target.value)})}
+          />
+          <Select]]></codefragment>
+            </file>
+            <file path="src/components/manage-booking/edit-service-dialog.tsx" line="39">
+              <codefragment><![CDATA[. Click save when you are done.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4">
+          <Input
+            placeholder="Service Name"
+            value={editedService.name}
+            onChange={(e) => setEditedService({...editedService, name: e.target.value})}
+          />
+          <Input
+            placeholder="Description"
+            value={editedService.description}
+            onChange={(e) => setEditedService({...editedService, description: e.target.value})}
+          />
+          <Input
+            type="number"
+            placeholder="Price"
+            value={editedService.price}
+            onChange={(e) => setEditedService({...editedService, price: Number(e.target.value)})}
+          />
+          <Input
+            type="number"
+            placeholder="Duration (minutes)"
+            value={editedService.duration}
+            onChange={(e) => setEditedService({...editedService, duration: Number(e.target.value)})}
+          />
+          <Button]]></codefragment>
+            </file>
+            <codefragment><![CDATA[. Click save when you are done.
+          </DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4">
+          <Input
+            placeholder="Service Name"
+            value={newService.name}
+            onChange={(e) => setNewService({...newService, name: e.target.value})}
+          />
+          <Input
+            placeholder="Description"
+            value={newService.description}
+            onChange={(e) => setNewService({...newService, description: e.target.value})}
+          />
+          <Input
+            type="number"
+            placeholder="Price"
+            value={newService.price}
+            onChange={(e) => setNewService({...newService, price: Number(e.target.value)})}
+          />
+          <Input
+            type="number"
+            placeholder="Duration (minutes)"
+            value={newService.duration}
+            onChange={(e) => setNewService({...newService, duration: Number(e.target.value)})}
+          />
+          <Select]]></codefragment>
+        </duplication>
+      
+      <duplication lines="12">
+            <file path="src/components/auth/login-view.tsx" line="54">
+              <codefragment><![CDATA[, error);
+            const friendlyMessage = getFriendlyAuthErrorMessage(error);
+            toast.error(friendlyMessage);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <div className="flex items-center justify-center h-full">
+            <div className="w-full max-w-md p-8 space-y-6 bg-card rounded-lg shadow-md">
+                <div className="text-center">
+                    <h1 className="text-3xl font-bold">Welcome]]></codefragment>
+            </file>
+            <file path="src/components/auth/signup-view.tsx" line="55">
+              <codefragment><![CDATA[, error);
+            const friendlyMessage = getFriendlyAuthErrorMessage(error);
+            toast.error(friendlyMessage);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <div className="flex items-center justify-center h-full">
+            <div className="w-full max-w-md p-8 space-y-6 bg-card rounded-lg shadow-md">
+                <div className="text-center">
+                    <h1 className="text-3xl font-bold">Create]]></codefragment>
+            </file>
+            <codefragment><![CDATA[, error);
+            const friendlyMessage = getFriendlyAuthErrorMessage(error);
+            toast.error(friendlyMessage);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    return (
+        <div className="flex items-center justify-center h-full">
+            <div className="w-full max-w-md p-8 space-y-6 bg-card rounded-lg shadow-md">
+                <div className="text-center">
+                    <h1 className="text-3xl font-bold">Welcome]]></codefragment>
+        </duplication>
+      
+      <duplication lines="23">
+            <file path="src/components/auth/login-view.tsx" line="69">
+              <codefragment><![CDATA[>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                            id="email"
+                            type="email"
+                            placeholder="m@example.com"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <Input
+                            id="password"
+                            type="password"
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
+                    <Button type="submit" className="w-full" disabled={isLoading}>
+                        {isLoading ? 'Logging in...']]></codefragment>
+            </file>
+            <file path="src/components/auth/signup-view.tsx" line="81">
+              <codefragment><![CDATA[>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                            id="email"
+                            type="email"
+                            placeholder="m@example.com"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <Input
+                            id="password"
+                            type="password"
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
+                    <Button type="submit" className="w-full" disabled={isLoading}>
+                        {isLoading ? 'Creating Account...']]></codefragment>
+            </file>
+            <codefragment><![CDATA[>
+                    <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <Input
+                            id="email"
+                            type="email"
+                            placeholder="m@example.com"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+                    <div className="space-y-2">
+                        <Label htmlFor="password">Password</Label>
+                        <Input
+                            id="password"
+                            type="password"
+                            required
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                        />
+                    </div>
+                    <Button type="submit" className="w-full" disabled={isLoading}>
+                        {isLoading ? 'Logging in...']]></codefragment>
+        </duplication>
+      
+      <duplication lines="9">
+            <file path="src/app/sign-in/page.tsx" line="27">
+              <codefragment><![CDATA[);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isProcessingRedirect, setIsProcessingRedirect] = useState(true);
+
+  useEffect(() => {
+    const processRedirectResult = async () => {
+      try {
+        const result: UserCredential | null = await getRedirectResult(auth);
+
+        if]]></codefragment>
+            </file>
+            <file path="src/app/sign-up/page.tsx" line="43">
+              <codefragment><![CDATA[);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isProcessingRedirect, setIsProcessingRedirect] = useState(true);
+
+  useEffect(() => {
+    const processRedirectResult = async () => {
+      try {
+        const result: UserCredential | null = await getRedirectResult(auth);
+        const]]></codefragment>
+            </file>
+            <codefragment><![CDATA[);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isProcessingRedirect, setIsProcessingRedirect] = useState(true);
+
+  useEffect(() => {
+    const processRedirectResult = async () => {
+      try {
+        const result: UserCredential | null = await getRedirectResult(auth);
+
+        if]]></codefragment>
+        </duplication>
+      
+      <duplication lines="11">
+            <file path="src/app/sign-in/page.tsx" line="49">
+              <codefragment><![CDATA[);
+        setIsProcessingRedirect(false);
+      }
+    };
+
+    processRedirectResult();
+  }, [router, toast]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const {id, value} = e.target;
+    const fieldName = id.split('-')[1];
+    setLoginData]]></codefragment>
+            </file>
+            <file path="src/app/sign-up/page.tsx" line="85">
+              <codefragment><![CDATA[);
+        setIsProcessingRedirect(false);
+      }
+    };
+
+    processRedirectResult();
+  }, [router, toast]);
+
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const {id, value} = e.target;
+    const fieldName = id.split('-')[1];
+    setSignupData]]></codefragment>
+            </file>
+            <codefragment><![CDATA[);
+        setIsProcessingRedirect(false);
+      }
+    };
+
+    processRedirectResult();
+  }, [router, toast]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const {id, value} = e.target;
+    const fieldName = id.split('-')[1];
+    setLoginData]]></codefragment>
+        </duplication>
+      
+      <duplication lines="20">
+            <file path="src/app/sign-in/page.tsx" line="98">
+              <codefragment><![CDATA[);
+      setIsLoading(false);
+    }
+  };
+
+  if (isProcessingRedirect) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <h2 className="mt-4 text-xl font-semibold">Processing login...</h2>
+        <p className="text-muted-foreground">Please wait.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full max-w-lg space-y-4">
+      <Card className="shadow-lg">
+        <CardHeader className="text-center relative">
+          <div className="mb-4 flex justify-center pt-2"><Sprout className="h-8 w-8 text-primary" /></div>
+          <CardTitle className="text-3xl font-bold font-headline">Welcome]]></codefragment>
+            </file>
+            <file path="src/app/sign-up/page.tsx" line="150">
+              <codefragment><![CDATA[);
+      setIsLoading(false);
+    }
+  };
+
+  if (isProcessingRedirect) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <h2 className="mt-4 text-xl font-semibold">Processing login...</h2>
+        <p className="text-muted-foreground">Please wait.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full max-w-lg space-y-4">
+      <Card className="shadow-lg">
+        <CardHeader className="text-center relative">
+          <div className="mb-4 flex justify-center pt-2">
+            <Sprout className="h-8 w-8 text-primary" />
+          </div>
+          <CardTitle className="text-3xl font-bold font-headline">
+                      Create]]></codefragment>
+            </file>
+            <codefragment><![CDATA[);
+      setIsLoading(false);
+    }
+  };
+
+  if (isProcessingRedirect) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[calc(100vh-4rem)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <h2 className="mt-4 text-xl font-semibold">Processing login...</h2>
+        <p className="text-muted-foreground">Please wait.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="w-full max-w-lg space-y-4">
+      <Card className="shadow-lg">
+        <CardHeader className="text-center relative">
+          <div className="mb-4 flex justify-center pt-2"><Sprout className="h-8 w-8 text-primary" /></div>
+          <CardTitle className="text-3xl font-bold font-headline">Welcome]]></codefragment>
+        </duplication>
+      
+      <duplication lines="12">
+            <file path="src/app/sign-in/page.tsx" line="131">
+              <codefragment><![CDATA[}</Button>
+          </form>
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
+            <div className="relative flex justify-center text-xs uppercase"><span className="bg-background px-2 text-muted-foreground">Or continue with</span></div>
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            <Button variant="outline" onClick={handleSocialLogin} disabled={isLoading}><UserIcon className="mr-2"/>Google</Button>
+          </div>
+        </CardContent>
+      </Card>
+      <div className="text-center text-sm">
+            Don]]></codefragment>
+            </file>
+            <file path="src/app/sign-up/page.tsx" line="212">
+              <codefragment><![CDATA[}
+            </Button>
+          </form>
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
+            <div className="relative flex justify-center text-xs uppercase"><span className="bg-background px-2 text-muted-foreground">Or continue with</span></div>
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            <Button variant="outline" onClick={handleSocialLogin} disabled={isLoading}><UserIcon className="mr-2"/>Google</Button>
+          </div>
+        </CardContent>
+      </Card>
+      <div className="text-center text-sm">
+            Already]]></codefragment>
+            </file>
+            <codefragment><![CDATA[}</Button>
+          </form>
+          <div className="relative my-6">
+            <div className="absolute inset-0 flex items-center"><span className="w-full border-t" /></div>
+            <div className="relative flex justify-center text-xs uppercase"><span className="bg-background px-2 text-muted-foreground">Or continue with</span></div>
+          </div>
+          <div className="grid grid-cols-1 gap-4">
+            <Button variant="outline" onClick={handleSocialLogin} disabled={isLoading}><UserIcon className="mr-2"/>Google</Button>
+          </div>
+        </CardContent>
+      </Card>
+      <div className="text-center text-sm">
+            Don]]></codefragment>
+        </duplication>
+      
+      <duplication lines="17">
+            <file path="src/app/sign-in/page.tsx" line="152">
+              <codefragment><![CDATA[() {
+  const router = useRouter();
+  const {user, isLoading} = useUserStore();
+
+  useEffect(() => {
+    if (!isLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isLoading, router]);
+
+  if (isLoading || user) {
+    return <div className="text-center"><h2>Loading...</h2></div>;
+  }
+
+  return (
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-muted/40 p-4">
+      <Suspense fallback={<div className="text-center"><h2>Loading form...</h2><p>Please wait.</p></div>}>
+        <SignInForm]]></codefragment>
+            </file>
+            <file path="src/app/sign-up/page.tsx" line="234">
+              <codefragment><![CDATA[() {
+  const router = useRouter();
+  const {user, isLoading} = useUserStore();
+
+  useEffect(() => {
+    if (!isLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isLoading, router]);
+
+  if (isLoading || user) {
+    return <div className="text-center"><h2>Loading...</h2></div>;
+  }
+
+  return (
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-muted/40 p-4">
+      <Suspense fallback={<div className="text-center"><h2>Loading form...</h2><p>Please wait a moment.</p></div>}>
+        <SignUpForm]]></codefragment>
+            </file>
+            <codefragment><![CDATA[() {
+  const router = useRouter();
+  const {user, isLoading} = useUserStore();
+
+  useEffect(() => {
+    if (!isLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isLoading, router]);
+
+  if (isLoading || user) {
+    return <div className="text-center"><h2>Loading...</h2></div>;
+  }
+
+  return (
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-muted/40 p-4">
+      <Suspense fallback={<div className="text-center"><h2>Loading form...</h2><p>Please wait.</p></div>}>
+        <SignInForm]]></codefragment>
+        </duplication>
+      
+      <duplication lines="7">
+            <file path="src/app/actions/user.ts" line="143">
+              <codefragment><![CDATA[).limit(1).get();
+
+  if (snapshot.empty) {
+    throw new Error('User not found');
+  }
+
+  const doc = snapshot.docs[0];
+  await db.collection('users').doc(doc.id).update({]]></codefragment>
+            </file>
+            <file path="src/app/actions/user.ts" line="128">
+              <codefragment><![CDATA[).limit(1).get();
+
+  if (snapshot.empty) {
+    throw new Error('User not found');
+  }
+
+  const doc = snapshot.docs[0];
+  await db.collection('users').doc(doc.id).update(validation]]></codefragment>
+            </file>
+            <codefragment><![CDATA[).limit(1).get();
+
+  if (snapshot.empty) {
+    throw new Error('User not found');
+  }
+
+  const doc = snapshot.docs[0];
+  await db.collection('users').doc(doc.id).update({]]></codefragment>
+        </duplication>
+      
+      <duplication lines="13">
+            <file path="src/app/actions/user.ts" line="155">
+              <codefragment><![CDATA[(providerId: string): Promise<void> {
+  const userId = await getAuthenticatedUser();
+  if (!userId) throw new Error('User not authenticated');
+
+  const db = await getDb();
+  const snapshot = await db.collection('users').where('uid', '==', userId).limit(1).get();
+
+  if (snapshot.empty) {
+    throw new Error('User not found');
+  }
+
+  const doc = snapshot.docs[0];
+  await db.collection('users').doc(doc.id).update({
+    favouriteProviders: FieldValue.arrayRemove]]></codefragment>
+            </file>
+            <file path="src/app/actions/user.ts" line="138">
+              <codefragment><![CDATA[(providerId: string): Promise<void> {
+  const userId = await getAuthenticatedUser();
+  if (!userId) throw new Error('User not authenticated');
+
+  const db = await getDb();
+  const snapshot = await db.collection('users').where('uid', '==', userId).limit(1).get();
+
+  if (snapshot.empty) {
+    throw new Error('User not found');
+  }
+
+  const doc = snapshot.docs[0];
+  await db.collection('users').doc(doc.id).update({
+    favouriteProviders: FieldValue.arrayUnion]]></codefragment>
+            </file>
+            <codefragment><![CDATA[(providerId: string): Promise<void> {
+  const userId = await getAuthenticatedUser();
+  if (!userId) throw new Error('User not authenticated');
+
+  const db = await getDb();
+  const snapshot = await db.collection('users').where('uid', '==', userId).limit(1).get();
+
+  if (snapshot.empty) {
+    throw new Error('User not found');
+  }
+
+  const doc = snapshot.docs[0];
+  await db.collection('users').doc(doc.id).update({
+    favouriteProviders: FieldValue.arrayRemove]]></codefragment>
+        </duplication>
+      
+      <duplication lines="12">
+            <file path="src/app/actions/messages.ts" line="178">
+              <codefragment><![CDATA[;
+  }
+
+  const db = await getDb();
+  const conversationRef = db.collection('conversations').doc(conversationId);
+  const conversationDoc = await conversationRef.get();
+
+  if (!conversationDoc.exists) {
+    throw new Error('Conversation not found.');
+  }
+
+  const conversationData = conversationDoc.data();
+  const]]></codefragment>
+            </file>
+            <file path="src/app/actions/messages.ts" line="139">
+              <codefragment><![CDATA[;
+  }
+
+  const db = await getDb();
+  const conversationRef = db.collection('conversations').doc(conversationId);
+  const conversationDoc = await conversationRef.get();
+
+  if (!conversationDoc.exists) {
+    throw new Error('Conversation not found.');
+  }
+
+  const conversationData = conversationDoc.data();
+  if]]></codefragment>
+            </file>
+            <codefragment><![CDATA[;
+  }
+
+  const db = await getDb();
+  const conversationRef = db.collection('conversations').doc(conversationId);
+  const conversationDoc = await conversationRef.get();
+
+  if (!conversationDoc.exists) {
+    throw new Error('Conversation not found.');
+  }
+
+  const conversationData = conversationDoc.data();
+  const]]></codefragment>
+        </duplication>
+      
+      <duplication lines="23">
+            <file path="src/lib/firebase-server.ts" line="105">
+              <codefragment><![CDATA[);
+            }
+
+            // Get the project ID from an environment variable.
+            const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+            if (!projectId) {
+                throw new Error('The NEXT_PUBLIC_FIREBASE_PROJECT_ID environment variable must be set.');
+            }
+
+            // Construct the full secret version name.
+            const secretVersionName = `projects/${projectId}/secrets/${secretName}/versions/latest`;
+
+            // Access the secret version.
+            const [version] = await secretClient.accessSecretVersion({
+                name: secretVersionName,
+            });
+
+            // Get the secret payload.
+            const payload = version.payload?.data?.toString();
+            if (!payload) {
+                throw new Error('The secret payload is empty.');
+            }
+
+            cachedWebAppConfig]]></codefragment>
+            </file>
+            <file path="src/lib/firebase-server.ts" line="29">
+              <codefragment><![CDATA[);
+        }
+
+        // Get the project ID from an environment variable.
+        const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+        if (!projectId) {
+          throw new Error('The NEXT_PUBLIC_FIREBASE_PROJECT_ID environment variable must be set.');
+        }
+
+        // Construct the full secret version name.
+        const secretVersionName = `projects/${projectId}/secrets/${secretName}/versions/latest`;
+
+        // Access the secret version.
+        const [version] = await secretClient.accessSecretVersion({
+          name: secretVersionName,
+        });
+
+        // Get the secret payload.
+        const payload = version.payload?.data?.toString();
+        if (!payload) {
+          throw new Error('The secret payload is empty.');
+        }
+
+        // Parse the service account from the secret payload.]]></codefragment>
+            </file>
+            <codefragment><![CDATA[);
+            }
+
+            // Get the project ID from an environment variable.
+            const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+            if (!projectId) {
+                throw new Error('The NEXT_PUBLIC_FIREBASE_PROJECT_ID environment variable must be set.');
+            }
+
+            // Construct the full secret version name.
+            const secretVersionName = `projects/${projectId}/secrets/${secretName}/versions/latest`;
+
+            // Access the secret version.
+            const [version] = await secretClient.accessSecretVersion({
+                name: secretVersionName,
+            });
+
+            // Get the secret payload.
+            const payload = version.payload?.data?.toString();
+            if (!payload) {
+                throw new Error('The secret payload is empty.');
+            }
+
+            cachedWebAppConfig]]></codefragment>
+        </duplication>
+      
+      <duplication lines="10">
+            <file path="src/lib/auth-server.ts" line="33">
+              <codefragment><![CDATA[| null> {
+    const authorization = headers().get('Authorization');
+    if (authorization) {
+        const match = authorization.match(/^\s*Bearer\s+(.+)$/i);
+        const idToken = match ? match[1] : '';
+
+        if (idToken) {
+            try {
+                const auth = await getAdminAuth();
+                const decodedToken = await auth.verifyIdToken(idToken, true);
+                return decodedToken;]]></codefragment>
+            </file>
+            <file path="src/lib/auth-server.ts" line="9">
+              <codefragment><![CDATA[| null> {
+    const authorization = headers().get('Authorization');
+    if (authorization) {
+        const match = authorization.match(/^\s*Bearer\s+(.+)$/i);
+        const idToken = match ? match[1] : '';
+
+        if (idToken) {
+            try {
+                const auth = await getAdminAuth();
+                const decodedToken = await auth.verifyIdToken(idToken, true);
+                return decodedToken.]]></codefragment>
+            </file>
+            <codefragment><![CDATA[| null> {
+    const authorization = headers().get('Authorization');
+    if (authorization) {
+        const match = authorization.match(/^\s*Bearer\s+(.+)$/i);
+        const idToken = match ? match[1] : '';
+
+        if (idToken) {
+            try {
+                const auth = await getAdminAuth();
+                const decodedToken = await auth.verifyIdToken(idToken, true);
+                return decodedToken;]]></codefragment>
+        </duplication>
+      
+      <duplication lines="8">
+            <file path="src/components/provider-detail-page-client.tsx" line="33">
+              <codefragment><![CDATA[function formatLocation(location: Location | string): string {
+    if (typeof location === 'string') {
+        return location;
+    }
+    if (!location) return '';
+    return `${location.city}, ${location.state}`.trim();
+}
+
+function]]></codefragment>
+            </file>
+            <file path="src/app/auth/provider-signup/complete/page.tsx" line="13">
+              <codefragment><![CDATA[function formatLocation(location: Location | string): string {
+    if (typeof location === 'string') {
+        return location;
+    }
+    if (!location) return '';
+    return `${location.city}, ${location.state}`.trim();
+}
+
+export]]></codefragment>
+            </file>
+            <codefragment><![CDATA[function formatLocation(location: Location | string): string {
+    if (typeof location === 'string') {
+        return location;
+    }
+    if (!location) return '';
+    return `${location.city}, ${location.state}`.trim();
+}
+
+function]]></codefragment>
+        </duplication>
+      
+      <duplication lines="9">
+            <file path="src/components/message-bubbles.tsx" line="78">
+              <codefragment><![CDATA[;
+
+  return (
+    <div className="flex items-end gap-3">
+      <Avatar className="w-8 h-8">
+        <AvatarImage src={otherParticipant?.profilePictureUrl} />
+        <AvatarFallback>{(otherParticipant?.name || 'P').charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div className="flex flex-col gap-1 items-start">
+        <div className="rounded-lg px-4 py-3 max-w-md bg-purple-100 border border-purple-200 text-purple-900]]></codefragment>
+            </file>
+            <file path="src/components/message-bubbles.tsx" line="49">
+              <codefragment><![CDATA[;
+
+  return (
+    <div className="flex items-end gap-3">
+      <Avatar className="w-8 h-8">
+        <AvatarImage src={otherParticipant?.profilePictureUrl} />
+        <AvatarFallback>{(otherParticipant?.name || 'P').charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div className="flex flex-col gap-1 items-start">
+        <div className="rounded-lg px-4 py-3 max-w-md bg-muted]]></codefragment>
+            </file>
+            <codefragment><![CDATA[;
+
+  return (
+    <div className="flex items-end gap-3">
+      <Avatar className="w-8 h-8">
+        <AvatarImage src={otherParticipant?.profilePictureUrl} />
+        <AvatarFallback>{(otherParticipant?.name || 'P').charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div className="flex flex-col gap-1 items-start">
+        <div className="rounded-lg px-4 py-3 max-w-md bg-purple-100 border border-purple-200 text-purple-900]]></codefragment>
+        </duplication>
+      
+      <duplication lines="16">
+            <file path="src/components/bookings-page-client.tsx" line="170">
+              <codefragment><![CDATA[const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        const providers = await getProviders();
+        const newProviderMap = new Map<string, Provider>();
+        for (const provider of providers) {
+            newProviderMap.set(provider.id, provider);
+        }
+        setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const userBookings]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="35">
+              <codefragment><![CDATA[const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+      const providers = await getProviders();
+      const newProviderMap = new Map<string, Provider>();
+      for (const provider of providers) {
+        newProviderMap.set(provider.id, provider);
+      }
+      setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const handleRatingClick]]></codefragment>
+            </file>
+            <codefragment><![CDATA[const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        const providers = await getProviders();
+        const newProviderMap = new Map<string, Provider>();
+        for (const provider of providers) {
+            newProviderMap.set(provider.id, provider);
+        }
+        setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const userBookings]]></codefragment>
+        </duplication>
+      
+      <duplication lines="14">
+            <file path="src/components/bookings-page-client.tsx" line="284">
+              <codefragment><![CDATA[.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="249">
+              <codefragment><![CDATA[.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming]]></codefragment>
+            </file>
+            <codefragment><![CDATA[.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past]]></codefragment>
+        </duplication>
+      
+      <duplication lines="34">
+            <file path="src/components/bookings-page-.tsx" line="83">
+              <codefragment><![CDATA[={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <Star className="mr-2 h-4 w-4" />
+            Leave a Review
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Leave a review for {providerName}</DialogTitle>
+          <DialogDescription>
+            Your feedback helps other users and allows the provider to improve.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={handleSubmitReview}>
+          <div className="space-y-2">
+            <Label>Rating</Label>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Button
+                  key={`star-${i}`}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-primary"
+                  onClick={() => handleRatingClick(i + 1)}
+                >
+                  <Star className={cn('w-6 h-6', i < reviewRating && 'text-primary fill-primary')} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea id="feedback-comment" value={reviewComment]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="75">
+              <codefragment><![CDATA[={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <Star className="mr-2 h-4 w-4" />
+            Leave a Review
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Leave a review for {providerName}</DialogTitle>
+          <DialogDescription>
+            Your feedback helps other users and allows the provider to improve.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={handleSubmitReview}>
+          <div className="space-y-2">
+            <Label>Rating</Label>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Button
+                  key={`star-${i}`}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-primary"
+                  onClick={() => handleRatingClick(i + 1)}
+                >
+                  <Star className={cn('w-6 h-6', i < reviewRating && 'text-primary fill-primary')} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea
+              id="feedback-comment"
+              placeholder="Tell us about your experience..."
+              rows={4]]></codefragment>
+            </file>
+            <codefragment><![CDATA[={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <Star className="mr-2 h-4 w-4" />
+            Leave a Review
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Leave a review for {providerName}</DialogTitle>
+          <DialogDescription>
+            Your feedback helps other users and allows the provider to improve.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={handleSubmitReview}>
+          <div className="space-y-2">
+            <Label>Rating</Label>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Button
+                  key={`star-${i}`}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-primary"
+                  onClick={() => handleRatingClick(i + 1)}
+                >
+                  <Star className={cn('w-6 h-6', i < reviewRating && 'text-primary fill-primary')} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea id="feedback-comment" value={reviewComment]]></codefragment>
+        </duplication>
+      
+      <duplication lines="204">
+            <file path="src/components/bookings-page-.tsx" line="110">
+              <codefragment><![CDATA[} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea id="feedback-comment" value={reviewComment} onChange={(e) => setReviewComment(e.target.value)} />
+          </div>
+          <DialogClose asChild>
+            <Button type="submit" disabled={reviewRating === 0 || !reviewComment.trim()}>
+              <Send className="mr-2 h-4 w-4" />
+              Submit Feedback
+            </Button>
+          </DialogClose>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BookingRow({
+    booking,
+    providerMap,
+    renderActions
+}: {
+    booking: Booking;
+    providerMap: Map<string, Provider>;
+    renderActions: (booking: Booking) => JSX.Element;
+}) {
+    const [serviceNames, setServiceNames] = useState<string>('');
+
+    useEffect(() => {
+        async function fetchServices() {
+            const services = await getServicesByIds([booking.serviceId]);
+            setServiceNames(services.map(s => s.name).join(', '));
+        }
+
+        fetchServices();
+    }, [booking.serviceId]);
+
+    return (
+        <TableRow>
+            <TableCell className="font-medium">{providerMap.get(booking.providerId)?.name}</TableCell>
+            <TableCell>{serviceNames}</TableCell>
+            <TableCell>{new Date(booking.startTime).toLocaleDateString()}</TableCell>
+            <TableCell>
+                <StatusBadge status={booking.status} />
+            </TableCell>
+            <TableCell className="text-right">{renderActions(booking)}</TableCell>
+        </TableRow>
+    );
+}
+
+interface BookingsPageClientProps {
+    initialBookings: {
+        upcoming: Booking[];
+        past: Booking[];
+    };
+}
+
+export function BookingsPageClient({initialBookings}: BookingsPageClientProps) {
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        try {
+            const providers = await getProviders();
+            const newProviderMap = new Map<string, Provider>();
+            for (const provider of providers) {
+                newProviderMap.set(provider.id, provider);
+            }
+            setProviderMap(newProviderMap);
+        } catch (error) {
+            console.error('Failed to fetch providers:', error);
+            // Optionally show a toast notification to the user
+        }
+    }
+
+    fetchProviders();
+  }, []);
+
+  const userBookings = useMemo(() => {
+    if (!user) {
+      return {upcoming: [], past: []};
+    }
+    return initialBookings;
+  }, [user, initialBookings]);
+
+  const handleReviewSubmit = () => {
+    // In a real app, you would re-fetch or optimistically update the UI.
+  };
+
+  const renderUpcomingBookingActions = (booking: Booking) => {
+    // Corrected status values to be all lowercase
+    switch (booking.status) {
+      case 'pending':
+        return (
+          <Button size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>
+              <CreditCard className="mr-2 h-4 w-4" />
+                        Make Payment
+            </Link>
+          </Button>
+        );
+      case 'confirmed':
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>View</Link>
+          </Button>
+        );
+      default:
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>Manage</Link>
+          </Button>
+        );
+    }
+  };
+
+  const renderPastBookingActions = (booking: Booking) => {
+    // Corrected status check and removed check for non-existent reviewId
+    if (booking.status === 'completed') {
+      return <ReviewDialog booking={booking} onReviewSubmit={handleReviewSubmit} />;
+    }
+
+    return (
+      <Button variant="secondary" size="sm" asChild>
+        <Link href={`/booking/manage/${booking.id}`}>View Details</Link>
+      </Button>
+    );
+  };
+
+  return (
+    <div className="container mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <h2 className="text-3xl font-bold tracking-tight">My Bookings</h2>
+      <Tabs defaultValue="upcoming">
+        <TabsList>
+          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+          <TabsTrigger value="past">Past</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming">
+          <Card>
+            <CardHeader>
+              <CardTitle>Upcoming Appointments</CardTitle>
+              <CardDescription>Here are your requested and confirmed future bookings.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming.length > 0 ? userBookings.upcoming.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderUpcomingBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no upcoming appointments.</TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="past">
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Appointments</CardTitle>
+              <CardDescription>Review your past services and providers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past.length > 0 ? userBookings.past.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderPastBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5}]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="112">
+              <codefragment><![CDATA[}
+              value={reviewComment}
+              onChange={(e) => setReviewComment(e.target.value)}
+            />
+          </div>
+          <DialogClose asChild>
+            <Button type="submit" disabled={reviewRating === 0 || !reviewComment.trim()}>
+              <Send className="mr-2 h-4 w-4" />
+              Submit Feedback
+            </Button>
+          </DialogClose>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BookingRow({
+    booking,
+    providerMap,
+    renderActions
+}: {
+    booking: Booking;
+    providerMap: Map<string, Provider>;
+    renderActions: (booking: Booking) => JSX.Element;
+}) {
+    const [serviceNames, setServiceNames] = useState<string>('');
+
+    useEffect(() => {
+        async function fetchServices() {
+            const services = await getServicesByIds([booking.serviceId]);
+            setServiceNames(services.map(s => s.name).join(', '));
+        }
+
+        fetchServices();
+    }, [booking.serviceId]);
+
+    return (
+        <TableRow>
+            <TableCell className="font-medium">{providerMap.get(booking.providerId)?.name}</TableCell>
+            <TableCell>{serviceNames}</TableCell>
+            <TableCell>{new Date(booking.startTime).toLocaleDateString()}</TableCell>
+            <TableCell>
+                <StatusBadge status={booking.status} />
+            </TableCell>
+            <TableCell className="text-right">{renderActions(booking)}</TableCell>
+        </TableRow>
+    );
+}
+
+interface BookingsPageClientProps {
+    initialBookings: {
+        upcoming: Booking[];
+        past: Booking[];
+    };
+}
+
+export function BookingsPageClient({initialBookings}: BookingsPageClientProps) {
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        const providers = await getProviders();
+        const newProviderMap = new Map<string, Provider>();
+        for (const provider of providers) {
+            newProviderMap.set(provider.id, provider);
+        }
+        setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const userBookings = useMemo(() => {
+    if (!user) {
+      return {upcoming: [], past: []};
+    }
+    return initialBookings;
+  }, [user, initialBookings]);
+
+  const handleReviewSubmit = () => {
+    // In a real app, you would re-fetch or optimistically update the UI.
+  };
+
+  const renderUpcomingBookingActions = (booking: Booking) => {
+    // Corrected status values to be all lowercase
+    switch (booking.status) {
+      case 'pending':
+        return (
+          <Button size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>
+              <CreditCard className="mr-2 h-4 w-4" />
+                        Make Payment
+            </Link>
+          </Button>
+        );
+      case 'confirmed':
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>View</Link>
+          </Button>
+        );
+      default:
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>Manage</Link>
+          </Button>
+        );
+    }
+  };
+
+  const renderPastBookingActions = (booking: Booking) => {
+    // Corrected status check and removed check for non-existent reviewId
+    if (booking.status === 'completed') {
+      return <ReviewDialog booking={booking} onReviewSubmit={handleReviewSubmit} />;
+    }
+
+    return (
+      <Button variant="secondary" size="sm" asChild>
+        <Link href={`/booking/manage/${booking.id}`}>View Details</Link>
+      </Button>
+    );
+  };
+
+  return (
+    <div className="container mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <h2 className="text-3xl font-bold tracking-tight">My Bookings</h2>
+      <Tabs defaultValue="upcoming">
+        <TabsList>
+          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+          <TabsTrigger value="past">Past</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming">
+          <Card>
+            <CardHeader>
+              <CardTitle>Upcoming Appointments</CardTitle>
+              <CardDescription>Here are your requested and confirmed future bookings.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming.length > 0 ? userBookings.upcoming.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderUpcomingBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no upcoming appointments.</TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="past">
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Appointments</CardTitle>
+              <CardDescription>Review your past services and providers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past.length > 0 ? userBookings.past.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderPastBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5}]]></codefragment>
+            </file>
+            <codefragment><![CDATA[} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea id="feedback-comment" value={reviewComment} onChange={(e) => setReviewComment(e.target.value)} />
+          </div>
+          <DialogClose asChild>
+            <Button type="submit" disabled={reviewRating === 0 || !reviewComment.trim()}>
+              <Send className="mr-2 h-4 w-4" />
+              Submit Feedback
+            </Button>
+          </DialogClose>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BookingRow({
+    booking,
+    providerMap,
+    renderActions
+}: {
+    booking: Booking;
+    providerMap: Map<string, Provider>;
+    renderActions: (booking: Booking) => JSX.Element;
+}) {
+    const [serviceNames, setServiceNames] = useState<string>('');
+
+    useEffect(() => {
+        async function fetchServices() {
+            const services = await getServicesByIds([booking.serviceId]);
+            setServiceNames(services.map(s => s.name).join(', '));
+        }
+
+        fetchServices();
+    }, [booking.serviceId]);
+
+    return (
+        <TableRow>
+            <TableCell className="font-medium">{providerMap.get(booking.providerId)?.name}</TableCell>
+            <TableCell>{serviceNames}</TableCell>
+            <TableCell>{new Date(booking.startTime).toLocaleDateString()}</TableCell>
+            <TableCell>
+                <StatusBadge status={booking.status} />
+            </TableCell>
+            <TableCell className="text-right">{renderActions(booking)}</TableCell>
+        </TableRow>
+    );
+}
+
+interface BookingsPageClientProps {
+    initialBookings: {
+        upcoming: Booking[];
+        past: Booking[];
+    };
+}
+
+export function BookingsPageClient({initialBookings}: BookingsPageClientProps) {
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        try {
+            const providers = await getProviders();
+            const newProviderMap = new Map<string, Provider>();
+            for (const provider of providers) {
+                newProviderMap.set(provider.id, provider);
+            }
+            setProviderMap(newProviderMap);
+        } catch (error) {
+            console.error('Failed to fetch providers:', error);
+            // Optionally show a toast notification to the user
+        }
+    }
+
+    fetchProviders();
+  }, []);
+
+  const userBookings = useMemo(() => {
+    if (!user) {
+      return {upcoming: [], past: []};
+    }
+    return initialBookings;
+  }, [user, initialBookings]);
+
+  const handleReviewSubmit = () => {
+    // In a real app, you would re-fetch or optimistically update the UI.
+  };
+
+  const renderUpcomingBookingActions = (booking: Booking) => {
+    // Corrected status values to be all lowercase
+    switch (booking.status) {
+      case 'pending':
+        return (
+          <Button size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>
+              <CreditCard className="mr-2 h-4 w-4" />
+                        Make Payment
+            </Link>
+          </Button>
+        );
+      case 'confirmed':
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>View</Link>
+          </Button>
+        );
+      default:
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>Manage</Link>
+          </Button>
+        );
+    }
+  };
+
+  const renderPastBookingActions = (booking: Booking) => {
+    // Corrected status check and removed check for non-existent reviewId
+    if (booking.status === 'completed') {
+      return <ReviewDialog booking={booking} onReviewSubmit={handleReviewSubmit} />;
+    }
+
+    return (
+      <Button variant="secondary" size="sm" asChild>
+        <Link href={`/booking/manage/${booking.id}`}>View Details</Link>
+      </Button>
+    );
+  };
+
+  return (
+    <div className="container mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <h2 className="text-3xl font-bold tracking-tight">My Bookings</h2>
+      <Tabs defaultValue="upcoming">
+        <TabsList>
+          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+          <TabsTrigger value="past">Past</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming">
+          <Card>
+            <CardHeader>
+              <CardTitle>Upcoming Appointments</CardTitle>
+              <CardDescription>Here are your requested and confirmed future bookings.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming.length > 0 ? userBookings.upcoming.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderUpcomingBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no upcoming appointments.</TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="past">
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Appointments</CardTitle>
+              <CardDescription>Review your past services and providers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past.length > 0 ? userBookings.past.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderPastBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5}]]></codefragment>
+        </duplication>
+      
+      <duplication lines="57">
+            <file path="src/components/bookings-page-.tsx" line="2">
+              <codefragment><![CDATA['use client';
+
+import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/components/ui/tabs';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {Button} from '@/components/ui/button';
+import Link from 'next/link';
+import {getServicesByIds} from '@/lib/data';
+import {addReview} from '@/app/actions/mutations';
+import {useState, useMemo, useEffect} from 'react';
+import type {Booking, Provider} from '@/lib/types';
+import {CreditCard, Star, Send} from 'lucide-react';
+import {StatusBadge} from '@/components/status-badge';
+import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose} from '@/components/ui/dialog';
+import {Label} from '@/components/ui/label';
+import {Textarea} from '@/components/ui/textarea';
+import {cn} from '@/lib/utils';
+import {useToast} from '@/hooks/use-toast';
+import {useUserStore} from '@/hooks/use-user-store';
+import {getProviders} from '@/app/actions/providers';
+
+function ReviewDialog({booking, onReviewSubmit}: { booking: Booking, onReviewSubmit: () => void }) {
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const {toast} = useToast();
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+      const providers = await getProviders();
+      const newProviderMap = new Map<string, Provider>();
+      for (const provider of providers) {
+        newProviderMap.set(provider.id, provider);
+      }
+      setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const handleRatingClick = (i: number) => {
+    setReviewRating(i);
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (reviewRating === 0 || !reviewComment.trim() || !user) return;
+
+    try]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="2">
+              <codefragment><![CDATA['use client';
+
+import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/components/ui/tabs';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {Button} from '@/components/ui/button';
+import Link from 'next/link';
+import {getServicesByIds} from '@/lib/data';
+import {addReview} from '@/app/actions/mutations';
+import {useState, useMemo, useEffect} from 'react';
+import type {Booking, Provider} from '@/lib/types';
+import {CreditCard, Star, Send} from 'lucide-react';
+import {StatusBadge} from '@/components/status-badge';
+import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose} from '@/components/ui/dialog';
+import {Label} from '@/components/ui/label';
+import {Textarea} from '@/components/ui/textarea';
+import {cn} from '@/lib/utils';
+import {useToast} from '@/hooks/use-toast';
+import {useUserStore} from '@/hooks/use-user-store';
+import {getProviders} from '@/app/actions/providers';
+
+function ReviewDialog({booking, onReviewSubmit}: { booking: Booking, onReviewSubmit: () => void }) {
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const {toast} = useToast();
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+      const providers = await getProviders();
+      const newProviderMap = new Map<string, Provider>();
+      for (const provider of providers) {
+        newProviderMap.set(provider.id, provider);
+      }
+      setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const handleRatingClick = (i: number) => {
+    setReviewRating(i);
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (reviewRating === 0 || !reviewComment.trim() || !user) return;
+
+    await]]></codefragment>
+            </file>
+            <codefragment><![CDATA['use client';
+
+import {Tabs, TabsContent, TabsList, TabsTrigger} from '@/components/ui/tabs';
+import {Card, CardContent, CardDescription, CardHeader, CardTitle} from '@/components/ui/card';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import {Button} from '@/components/ui/button';
+import Link from 'next/link';
+import {getServicesByIds} from '@/lib/data';
+import {addReview} from '@/app/actions/mutations';
+import {useState, useMemo, useEffect} from 'react';
+import type {Booking, Provider} from '@/lib/types';
+import {CreditCard, Star, Send} from 'lucide-react';
+import {StatusBadge} from '@/components/status-badge';
+import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose} from '@/components/ui/dialog';
+import {Label} from '@/components/ui/label';
+import {Textarea} from '@/components/ui/textarea';
+import {cn} from '@/lib/utils';
+import {useToast} from '@/hooks/use-toast';
+import {useUserStore} from '@/hooks/use-user-store';
+import {getProviders} from '@/app/actions/providers';
+
+function ReviewDialog({booking, onReviewSubmit}: { booking: Booking, onReviewSubmit: () => void }) {
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+  const {toast} = useToast();
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+      const providers = await getProviders();
+      const newProviderMap = new Map<string, Provider>();
+      for (const provider of providers) {
+        newProviderMap.set(provider.id, provider);
+      }
+      setProviderMap(newProviderMap);
+    }
+
+    fetchProviders();
+  }, []);
+
+  const handleRatingClick = (i: number) => {
+    setReviewRating(i);
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (reviewRating === 0 || !reviewComment.trim() || !user) return;
+
+    try]]></codefragment>
+        </duplication>
+      
+      <duplication lines="39">
+            <file path="src/components/bookings-page-.tsx" line="78">
+              <codefragment><![CDATA[};
+
+  const providerName = providerMap.get(booking.providerId)?.name || 'the provider';
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <Star className="mr-2 h-4 w-4" />
+            Leave a Review
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Leave a review for {providerName}</DialogTitle>
+          <DialogDescription>
+            Your feedback helps other users and allows the provider to improve.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={handleSubmitReview}>
+          <div className="space-y-2">
+            <Label>Rating</Label>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Button
+                  key={`star-${i}`}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-primary"
+                  onClick={() => handleRatingClick(i + 1)}
+                >
+                  <Star className={cn('w-6 h-6', i < reviewRating && 'text-primary fill-primary')} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea ]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="70">
+              <codefragment><![CDATA[};
+
+  const providerName = providerMap.get(booking.providerId)?.name || 'the provider';
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <Star className="mr-2 h-4 w-4" />
+            Leave a Review
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Leave a review for {providerName}</DialogTitle>
+          <DialogDescription>
+            Your feedback helps other users and allows the provider to improve.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={handleSubmitReview}>
+          <div className="space-y-2">
+            <Label>Rating</Label>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Button
+                  key={`star-${i}`}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-primary"
+                  onClick={() => handleRatingClick(i + 1)}
+                >
+                  <Star className={cn('w-6 h-6', i < reviewRating && 'text-primary fill-primary')} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea
+              ]]></codefragment>
+            </file>
+            <codefragment><![CDATA[};
+
+  const providerName = providerMap.get(booking.providerId)?.name || 'the provider';
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button variant="outline" size="sm">
+          <Star className="mr-2 h-4 w-4" />
+            Leave a Review
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Leave a review for {providerName}</DialogTitle>
+          <DialogDescription>
+            Your feedback helps other users and allows the provider to improve.
+          </DialogDescription>
+        </DialogHeader>
+        <form className="space-y-4" onSubmit={handleSubmitReview}>
+          <div className="space-y-2">
+            <Label>Rating</Label>
+            <div className="flex items-center gap-1">
+              {[...Array(5)].map((_, i) => (
+                <Button
+                  key={`star-${i}`}
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="text-muted-foreground hover:text-primary"
+                  onClick={() => handleRatingClick(i + 1)}
+                >
+                  <Star className={cn('w-6 h-6', i < reviewRating && 'text-primary fill-primary')} />
+                </Button>
+              ))}
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="feedback-comment">Comment</Label>
+            <Textarea ]]></codefragment>
+        </duplication>
+      
+      <duplication lines="60">
+            <file path="src/components/bookings-page-.tsx" line="117">
+              <codefragment><![CDATA[/>
+          </div>
+          <DialogClose asChild>
+            <Button type="submit" disabled={reviewRating === 0 || !reviewComment.trim()}>
+              <Send className="mr-2 h-4 w-4" />
+              Submit Feedback
+            </Button>
+          </DialogClose>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BookingRow({
+    booking,
+    providerMap,
+    renderActions
+}: {
+    booking: Booking;
+    providerMap: Map<string, Provider>;
+    renderActions: (booking: Booking) => JSX.Element;
+}) {
+    const [serviceNames, setServiceNames] = useState<string>('');
+
+    useEffect(() => {
+        async function fetchServices() {
+            const services = await getServicesByIds([booking.serviceId]);
+            setServiceNames(services.map(s => s.name).join(', '));
+        }
+
+        fetchServices();
+    }, [booking.serviceId]);
+
+    return (
+        <TableRow>
+            <TableCell className="font-medium">{providerMap.get(booking.providerId)?.name}</TableCell>
+            <TableCell>{serviceNames}</TableCell>
+            <TableCell>{new Date(booking.startTime).toLocaleDateString()}</TableCell>
+            <TableCell>
+                <StatusBadge status={booking.status} />
+            </TableCell>
+            <TableCell className="text-right">{renderActions(booking)}</TableCell>
+        </TableRow>
+    );
+}
+
+interface BookingsPageClientProps {
+    initialBookings: {
+        upcoming: Booking[];
+        past: Booking[];
+    };
+}
+
+export function BookingsPageClient({initialBookings}: BookingsPageClientProps) {
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        try]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="115">
+              <codefragment><![CDATA[/>
+          </div>
+          <DialogClose asChild>
+            <Button type="submit" disabled={reviewRating === 0 || !reviewComment.trim()}>
+              <Send className="mr-2 h-4 w-4" />
+              Submit Feedback
+            </Button>
+          </DialogClose>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BookingRow({
+    booking,
+    providerMap,
+    renderActions
+}: {
+    booking: Booking;
+    providerMap: Map<string, Provider>;
+    renderActions: (booking: Booking) => JSX.Element;
+}) {
+    const [serviceNames, setServiceNames] = useState<string>('');
+
+    useEffect(() => {
+        async function fetchServices() {
+            const services = await getServicesByIds([booking.serviceId]);
+            setServiceNames(services.map(s => s.name).join(', '));
+        }
+
+        fetchServices();
+    }, [booking.serviceId]);
+
+    return (
+        <TableRow>
+            <TableCell className="font-medium">{providerMap.get(booking.providerId)?.name}</TableCell>
+            <TableCell>{serviceNames}</TableCell>
+            <TableCell>{new Date(booking.startTime).toLocaleDateString()}</TableCell>
+            <TableCell>
+                <StatusBadge status={booking.status} />
+            </TableCell>
+            <TableCell className="text-right">{renderActions(booking)}</TableCell>
+        </TableRow>
+    );
+}
+
+interface BookingsPageClientProps {
+    initialBookings: {
+        upcoming: Booking[];
+        past: Booking[];
+    };
+}
+
+export function BookingsPageClient({initialBookings}: BookingsPageClientProps) {
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        const]]></codefragment>
+            </file>
+            <codefragment><![CDATA[/>
+          </div>
+          <DialogClose asChild>
+            <Button type="submit" disabled={reviewRating === 0 || !reviewComment.trim()}>
+              <Send className="mr-2 h-4 w-4" />
+              Submit Feedback
+            </Button>
+          </DialogClose>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BookingRow({
+    booking,
+    providerMap,
+    renderActions
+}: {
+    booking: Booking;
+    providerMap: Map<string, Provider>;
+    renderActions: (booking: Booking) => JSX.Element;
+}) {
+    const [serviceNames, setServiceNames] = useState<string>('');
+
+    useEffect(() => {
+        async function fetchServices() {
+            const services = await getServicesByIds([booking.serviceId]);
+            setServiceNames(services.map(s => s.name).join(', '));
+        }
+
+        fetchServices();
+    }, [booking.serviceId]);
+
+    return (
+        <TableRow>
+            <TableCell className="font-medium">{providerMap.get(booking.providerId)?.name}</TableCell>
+            <TableCell>{serviceNames}</TableCell>
+            <TableCell>{new Date(booking.startTime).toLocaleDateString()}</TableCell>
+            <TableCell>
+                <StatusBadge status={booking.status} />
+            </TableCell>
+            <TableCell className="text-right">{renderActions(booking)}</TableCell>
+        </TableRow>
+    );
+}
+
+interface BookingsPageClientProps {
+    initialBookings: {
+        upcoming: Booking[];
+        past: Booking[];
+    };
+}
+
+export function BookingsPageClient({initialBookings}: BookingsPageClientProps) {
+  const {user} = useUserStore();
+  const [providerMap, setProviderMap] = useState<Map<string, Provider>>(new Map());
+
+  useEffect(() => {
+    async function fetchProviders() {
+        try]]></codefragment>
+        </duplication>
+      
+      <duplication lines="137">
+            <file path="src/components/bookings-page-.tsx" line="188">
+              <codefragment><![CDATA[}
+
+    fetchProviders();
+  }, []);
+
+  const userBookings = useMemo(() => {
+    if (!user) {
+      return {upcoming: [], past: []};
+    }
+    return initialBookings;
+  }, [user, initialBookings]);
+
+  const handleReviewSubmit = () => {
+    // In a real app, you would re-fetch or optimistically update the UI.
+  };
+
+  const renderUpcomingBookingActions = (booking: Booking) => {
+    // Corrected status values to be all lowercase
+    switch (booking.status) {
+      case 'pending':
+        return (
+          <Button size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>
+              <CreditCard className="mr-2 h-4 w-4" />
+                        Make Payment
+            </Link>
+          </Button>
+        );
+      case 'confirmed':
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>View</Link>
+          </Button>
+        );
+      default:
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>Manage</Link>
+          </Button>
+        );
+    }
+  };
+
+  const renderPastBookingActions = (booking: Booking) => {
+    // Corrected status check and removed check for non-existent reviewId
+    if (booking.status === 'completed') {
+      return <ReviewDialog booking={booking} onReviewSubmit={handleReviewSubmit} />;
+    }
+
+    return (
+      <Button variant="secondary" size="sm" asChild>
+        <Link href={`/booking/manage/${booking.id}`}>View Details</Link>
+      </Button>
+    );
+  };
+
+  return (
+    <div className="container mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <h2 className="text-3xl font-bold tracking-tight">My Bookings</h2>
+      <Tabs defaultValue="upcoming">
+        <TabsList>
+          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+          <TabsTrigger value="past">Past</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming">
+          <Card>
+            <CardHeader>
+              <CardTitle>Upcoming Appointments</CardTitle>
+              <CardDescription>Here are your requested and confirmed future bookings.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming.length > 0 ? userBookings.upcoming.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderUpcomingBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no upcoming appointments.</TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="past">
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Appointments</CardTitle>
+              <CardDescription>Review your past services and providers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past.length > 0 ? userBookings.past.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderPastBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no past appointments.</TableCell>
+                    </TableRow>
+                   )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}]]></codefragment>
+            </file>
+            <file path="src/components/bookings-page-client.tsx" line="181">
+              <codefragment><![CDATA[}
+
+    fetchProviders();
+  }, []);
+
+  const userBookings = useMemo(() => {
+    if (!user) {
+      return {upcoming: [], past: []};
+    }
+    return initialBookings;
+  }, [user, initialBookings]);
+
+  const handleReviewSubmit = () => {
+    // In a real app, you would re-fetch or optimistically update the UI.
+  };
+
+  const renderUpcomingBookingActions = (booking: Booking) => {
+    // Corrected status values to be all lowercase
+    switch (booking.status) {
+      case 'pending':
+        return (
+          <Button size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>
+              <CreditCard className="mr-2 h-4 w-4" />
+                        Make Payment
+            </Link>
+          </Button>
+        );
+      case 'confirmed':
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>View</Link>
+          </Button>
+        );
+      default:
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>Manage</Link>
+          </Button>
+        );
+    }
+  };
+
+  const renderPastBookingActions = (booking: Booking) => {
+    // Corrected status check and removed check for non-existent reviewId
+    if (booking.status === 'completed') {
+      return <ReviewDialog booking={booking} onReviewSubmit={handleReviewSubmit} />;
+    }
+
+    return (
+      <Button variant="secondary" size="sm" asChild>
+        <Link href={`/booking/manage/${booking.id}`}>View Details</Link>
+      </Button>
+    );
+  };
+
+  return (
+    <div className="container mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <h2 className="text-3xl font-bold tracking-tight">My Bookings</h2>
+      <Tabs defaultValue="upcoming">
+        <TabsList>
+          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+          <TabsTrigger value="past">Past</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming">
+          <Card>
+            <CardHeader>
+              <CardTitle>Upcoming Appointments</CardTitle>
+              <CardDescription>Here are your requested and confirmed future bookings.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming.length > 0 ? userBookings.upcoming.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderUpcomingBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no upcoming appointments.</TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="past">
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Appointments</CardTitle>
+              <CardDescription>Review your past services and providers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past.length > 0 ? userBookings.past.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderPastBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no past appointments.</TableCell>
+                    </TableRow>
+                   )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}]]></codefragment>
+            </file>
+            <codefragment><![CDATA[}
+
+    fetchProviders();
+  }, []);
+
+  const userBookings = useMemo(() => {
+    if (!user) {
+      return {upcoming: [], past: []};
+    }
+    return initialBookings;
+  }, [user, initialBookings]);
+
+  const handleReviewSubmit = () => {
+    // In a real app, you would re-fetch or optimistically update the UI.
+  };
+
+  const renderUpcomingBookingActions = (booking: Booking) => {
+    // Corrected status values to be all lowercase
+    switch (booking.status) {
+      case 'pending':
+        return (
+          <Button size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>
+              <CreditCard className="mr-2 h-4 w-4" />
+                        Make Payment
+            </Link>
+          </Button>
+        );
+      case 'confirmed':
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>View</Link>
+          </Button>
+        );
+      default:
+        return (
+          <Button variant="outline" size="sm" asChild>
+            <Link href={`/booking/manage/${booking.id}`}>Manage</Link>
+          </Button>
+        );
+    }
+  };
+
+  const renderPastBookingActions = (booking: Booking) => {
+    // Corrected status check and removed check for non-existent reviewId
+    if (booking.status === 'completed') {
+      return <ReviewDialog booking={booking} onReviewSubmit={handleReviewSubmit} />;
+    }
+
+    return (
+      <Button variant="secondary" size="sm" asChild>
+        <Link href={`/booking/manage/${booking.id}`}>View Details</Link>
+      </Button>
+    );
+  };
+
+  return (
+    <div className="container mx-auto max-w-4xl space-y-8 px-4 py-8">
+      <h2 className="text-3xl font-bold tracking-tight">My Bookings</h2>
+      <Tabs defaultValue="upcoming">
+        <TabsList>
+          <TabsTrigger value="upcoming">Upcoming</TabsTrigger>
+          <TabsTrigger value="past">Past</TabsTrigger>
+        </TabsList>
+        <TabsContent value="upcoming">
+          <Card>
+            <CardHeader>
+              <CardTitle>Upcoming Appointments</CardTitle>
+              <CardDescription>Here are your requested and confirmed future bookings.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.upcoming.length > 0 ? userBookings.upcoming.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderUpcomingBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no upcoming appointments.</TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="past">
+          <Card>
+            <CardHeader>
+              <CardTitle>Past Appointments</CardTitle>
+              <CardDescription>Review your past services and providers.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Provider</TableHead>
+                    <TableHead>Service(s)</TableHead>
+                    <TableHead>Date</TableHead>
+                    <TableHead>Status</TableHead>
+                    <TableHead></TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userBookings.past.length > 0 ? userBookings.past.map((booking) => (
+                    <BookingRow
+                        key={booking.id}
+                        booking={booking}
+                        providerMap={providerMap}
+                        renderActions={renderPastBookingActions}
+                    />
+                  )) : (
+                    <TableRow>
+                      <TableCell colSpan={5} className="text-center h-24">You have no past appointments.</TableCell>
+                    </TableRow>
+                   )}
+                </TableBody>
+              </Table>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}]]></codefragment>
+        </duplication>
+      </pmd-cpd>

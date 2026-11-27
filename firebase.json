@@ -1,0 +1,48 @@
+{
+  "firestore": {
+    "database": "(default)",
+    "location": "europe-west2",
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "predeploy": [
+        "cd functions && npm install && npm run build"
+      ]
+    }
+  ],
+  "apphosting": {
+    "backendId": "bbookwebapp",
+    "location": "europe-west2",
+    "rootDir": "/",
+    "build": {
+      "fetch": {
+        "command": "npm install"
+      },
+      "build": {
+        "command": "npm run build"
+      }
+    },
+    "ignore": [
+      "node_modules",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log"
+    ],
+    "alwaysDeployFromSource": true
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "ui": {
+      "enabled": true
+    }
+  }
+}
